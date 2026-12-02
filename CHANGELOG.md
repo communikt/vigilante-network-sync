@@ -14,6 +14,29 @@ y el proyecto sigue [Versionado Semántico](https://semver.org/lang/es/).
 
 _Sin cambios pendientes._
 
+## [2.1.2] - 2026-12-02
+
+**Revisado y validado contra Vigilante 3.1.1** (publicada el 2026-12-01; zip de wordpress.org,
+SHA-256 `3ed2c2781c893f57619a9d3de2b06e1327edddbb7b78858e191888d8d214c08b`), sobre el diff completo
+desde la 3.1.0. Solo cambia la compatibilidad declarada: sin cambios de código.
+
+### Revisado (sin cambios necesarios)
+- Las 17 funciones de Vigilante que usa el plugin existen con la misma firma (entre ellas
+  `validate_options()`, `get_site_keys()`, `network_config_active()`, `subsite_login_closed()`,
+  `send_login_not_found()`, `is_ip_whitelisted()` y `login_counter_is_shared()`); no cambian las
+  claves que siguen por sitio, ni las opciones `vigilante_hidden_404_copy` y
+  `vigilante_login_rules_version`, ni la acción `vigilante_firewall_lines_dropped`.
+- Lo nuevo de la 3.1.1 no toca al sync: el mantenimiento de red pide las copias del 404 por lotes
+  (con la cabecera `X-Vigilante-No-Tasks` y respetando el límite de peticiones), los Security
+  Check semanales de una red van de uno en uno, y hay mejoras en integridad de ficheros, estado de
+  plugins y el aviso de caducidad de la contraseña. El plugin no hace peticiones HTTP ni usa cron.
+- El estado de plugins de Vigilante sigue tratando este plugin como «nunca estuvo en
+  wordpress.org» (la API responde 404 `Plugin not found.`), sin aviso.
+
+### Cambiado
+- Cabecera `Vigilante compat: 3.1.1`: en las redes que actualicen a la 3.1.1 ya no sale el aviso
+  de «versión más nueva que la validada».
+
 ## [2.1.1] - 2026-11-22
 
 **Revisado y validado contra Vigilante 3.1.0**, la versión de multisitio, sobre el diff completo

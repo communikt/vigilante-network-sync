@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Vigilante Network Sync 2.1.1\n"
+"Project-Id-Version: Vigilante Network Sync 2.1.2\n"
 "Report-Msgid-Bugs-To: https://github.com/communikt/vigilante-network-sync/"
 "issues\n"
 "POT-Creation-Date: 2026-11-22 13:37+0100\n"
