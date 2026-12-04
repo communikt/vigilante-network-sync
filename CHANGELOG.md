@@ -14,6 +14,34 @@ y el proyecto sigue [Versionado Semántico](https://semver.org/lang/es/).
 
 _Sin cambios pendientes._
 
+## [2.1.3] - 2026-12-04
+
+**Revisado y validado contra Vigilante 3.2.0** (publicada el 2026-12-04; zip de wordpress.org,
+SHA-256 `84f6878801ed2ee6b75447430784500062a396053c7deec8101ca7afb552ff0b`), sobre el diff completo
+desde la 3.1.1. Solo cambia la compatibilidad declarada: sin cambios de código.
+
+### Revisado (sin cambios necesarios)
+- Las 19 funciones de Vigilante que usa el plugin existen con la misma firma (entre ellas
+  `validate_options()`, `get_site_keys()`, `network_config_active()`, `subsite_login_closed()`,
+  `send_login_not_found()`, `peer_is_trusted_proxy()` y `login_counter_is_shared()`);
+  `get_site_keys()` es idéntica, y no cambian las opciones `vigilante_hidden_404_copy` y
+  `vigilante_login_rules_version` ni la acción `vigilante_firewall_lines_dropped`. El cierre nativo
+  del login de los subsitios tampoco cambia.
+- El 2FA de Vigilante redirige ahora a `site_url( 'wp-login.php', 'login' )` en vez de a
+  `wp_login_url()`, y en `wp-login.php` pasa al formulario del código con un GET. No afecta: con
+  Vigilante 3.1.0+ el bloqueo de este plugin se aparta, y el cierre nativo deja pasar ese GET
+  cuando hay una verificación pendiente.
+- Las claves nuevas de `rest_api_security.plugin_compatibility` (`gravity_forms`, `wpforms`,
+  `jetpack`, `ayudawp`, `aawp`) viajan bien con la copia de `vigilante_options`: si el principal no
+  las tiene guardadas, `validate_options()` les pone su valor por defecto, el mismo que el
+  principal lee.
+- El estado de plugins de Vigilante sigue tratando este plugin como «nunca estuvo en
+  wordpress.org» (la API responde 404 `Plugin not found.`), sin aviso.
+
+### Cambiado
+- Cabecera `Vigilante compat: 3.2.0`: en las redes que actualicen a la 3.2.0 ya no sale el aviso
+  de «versión más nueva que la validada».
+
 ## [2.1.2] - 2026-12-02
 
 **Revisado y validado contra Vigilante 3.1.1** (publicada el 2026-12-01; zip de wordpress.org,
