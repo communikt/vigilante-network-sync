@@ -14,6 +14,30 @@ y el proyecto sigue [Versionado Semántico](https://semver.org/lang/es/).
 
 _Sin cambios pendientes._
 
+## [2.1.4] - 2026-12-13
+
+**Revisado y validado contra Vigilante 3.2.1** (publicada el 2026-12-12; zip de wordpress.org,
+SHA-256 `b6ffc541cfcd3e24e855d640aedeffdd32ced06a00e3f06c911291d7aeef4bfc`), sobre el diff completo
+desde la 3.2.0. Solo cambia la compatibilidad declarada: sin cambios de código.
+
+### Revisado (sin cambios necesarios)
+- Ninguna de las funciones de Vigilante que usa el plugin cambia (comparación del cuerpo de cada
+  función entre las dos versiones): `validate_options()`, `get_site_keys()`,
+  `network_config_active()`, `subsite_login_closed()`, `send_login_not_found()` y el resto siguen
+  idénticas. Tampoco cambian `vigilante_options`, `vigilante_hidden_404_copy`,
+  `vigilante_login_rules_version` ni la acción `vigilante_firewall_lines_dropped`.
+- El login oculto de Vigilante reconoce ahora el slug también bajo `site_url()` (WordPress en su
+  propia carpeta) y quita la ruta base por segmentos enteros. No afecta: con Vigilante 3.1.0+ el
+  bloqueo de este plugin se aparta, y el cierre nativo del login de los subsitios no cambia.
+- La nueva opción `vigilante_integrity_folders_cut` es una opción de tarea del principal (pasa a
+  la red con la configuración de red); no forma parte de `vigilante_options` y el sync no la toca.
+- El estado de plugins de Vigilante sigue tratando este plugin como «nunca estuvo en
+  wordpress.org» (la API responde 404 `Plugin not found.`), sin aviso.
+
+### Cambiado
+- Cabecera `Vigilante compat: 3.2.1`: en las redes que actualicen a la 3.2.1 ya no sale el aviso
+  de «versión más nueva que la validada».
+
 ## [2.1.3] - 2026-12-04
 
 **Revisado y validado contra Vigilante 3.2.0** (publicada el 2026-12-04; zip de wordpress.org,
