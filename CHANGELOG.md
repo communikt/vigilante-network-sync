@@ -14,6 +14,26 @@ y el proyecto sigue [Versionado Semántico](https://semver.org/lang/es/).
 
 _Sin cambios pendientes._
 
+## [2.1.5] - 2026-12-16
+
+**Revisado y validado contra Vigilante 3.2.2** (publicada el 2026-12-15; zip de wordpress.org,
+SHA-256 `669096bfb6c9540019f4ed78b7b29ee026db1001df38af1a7d70769a5d80abbd`), sobre el diff completo
+desde la 3.2.1. Solo cambia la compatibilidad declarada: sin cambios de código.
+
+### Revisado (sin cambios necesarios)
+- La 3.2.2 solo cambia la copia de la base de datos (`Vigilante_Database_Backup::dump_table()` y
+  tres funciones privadas nuevas: `begin_snapshot()`, `end_snapshot()`, `rows_error()`): el `%` ya
+  no sale como el código de `esc_sql()`, las tablas con clave primaria entera se leen por orden de
+  clave y cada tabla dentro de una instantánea de solo lectura. Este plugin no usa esa herramienta.
+- Ninguna de las funciones de Vigilante que usa el plugin cambia (comparación del cuerpo de cada
+  función entre las dos versiones). Tampoco cambian `vigilante_options`,
+  `vigilante_hidden_404_copy`, `vigilante_login_rules_version` ni la acción
+  `vigilante_firewall_lines_dropped`.
+
+### Cambiado
+- Cabecera `Vigilante compat: 3.2.2`: en las redes que actualicen a la 3.2.2 ya no sale el aviso
+  de «versión más nueva que la validada».
+
 ## [2.1.4] - 2026-12-13
 
 **Revisado y validado contra Vigilante 3.2.1** (publicada el 2026-12-12; zip de wordpress.org,
