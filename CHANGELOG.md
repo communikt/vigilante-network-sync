@@ -14,6 +14,31 @@ y el proyecto sigue [Versionado Semántico](https://semver.org/lang/es/).
 
 _Sin cambios pendientes._
 
+## [2.1.6] - 2026-12-21
+
+**Revisado y validado contra Vigilante 3.3.0** (publicada el 2026-12-20; zip de wordpress.org,
+SHA-256 `2b0173534f2ceb6c6d4b9361891a0651f538cb7f9cf61487c65566a4ba1c9bf6`), sobre el diff completo
+desde la 3.2.2. Solo cambia la compatibilidad declarada: sin cambios de código.
+
+### Revisado (sin cambios necesarios)
+- `security.txt` (RFC 9116) nuevo, en la pestaña Herramientas (clase nueva
+  `Vigilante_Security_Txt`). Se guarda en su propia opción, `vigilante_security_txt`, fuera de
+  `vigilante_options`: el sync no la copia ni la toca. En una red por subdirectorios es una opción
+  de red que solo sirve el sitio principal; en una red por subdominios cada sitio tiene la suya,
+  que es justo lo que corresponde (cada host publica su propio contacto).
+- El límite de peticiones ya no cuenta las que el sitio se hace a sí mismo (cabecera
+  `X-Vigilante-Self` con un HMAC del minuto). Este plugin no hace peticiones HTTP a su propio host.
+- Las reglas de bots y de User-Agent vacío dejan pasar exactamente `/.well-known/security.txt` (PHP
+  y `.htaccess`), y Security Check conoce la versión de seguridad de PHP del 17-12-2026.
+- Ninguna de las funciones de Vigilante que usa el plugin cambia (comparación del cuerpo de cada
+  función entre las dos versiones). Tampoco cambian `vigilante_options` (`class-settings.php`
+  igual), `vigilante_hidden_404_copy`, `vigilante_login_rules_version`, la acción
+  `vigilante_firewall_lines_dropped` ni el cierre nativo del login.
+
+### Cambiado
+- Cabecera `Vigilante compat: 3.3.0`: en las redes que actualicen a la 3.3.0 ya no sale el aviso
+  de «versión más nueva que la validada».
+
 ## [2.1.5] - 2026-12-16
 
 **Revisado y validado contra Vigilante 3.2.2** (publicada el 2026-12-15; zip de wordpress.org,

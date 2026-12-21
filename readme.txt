@@ -4,7 +4,7 @@ Tags: multisite, network, security, vigilante, login
 Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.1.5
+Stable tag: 2.1.6
 Network: true
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -104,6 +104,12 @@ nombra (desde Vigilante 3.0.12, con el motivo: por ejemplo, qué navegadores blo
 sitio y que este plugin no conozca se preserva por defecto.
 
 == Changelog ==
+
+= 2.1.6 - 2026-12-21 =
+* **Revisado y validado contra Vigilante 3.3.0** sobre el diff completo desde la 3.2.2: todo lo
+  que usa este plugin sigue igual (el nuevo `security.txt` va en su propia opción y el sync no la
+  toca). Solo cambia la compatibilidad declarada, así que en las redes que actualicen a la 3.3.0
+  ya no sale el aviso de «versión más nueva que la validada».
 
 = 2.1.5 - 2026-12-16 =
 * **Revisado y validado contra Vigilante 3.2.2** sobre el diff completo desde la 3.2.1: todo lo
@@ -374,6 +380,9 @@ sitio y que este plugin no conozca se preserva por defecto.
 Historial completo en `CHANGELOG.md`.
 
 == Upgrade Notice ==
+
+= 2.1.6 =
+Compatibilidad validada con Vigilante 3.3.0. Sin cambios de código.
 
 = 2.1.5 =
 Compatibilidad validada con Vigilante 3.2.2. Sin cambios de código.
