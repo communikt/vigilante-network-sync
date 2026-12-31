@@ -14,6 +14,32 @@ y el proyecto sigue [Versionado Semántico](https://semver.org/lang/es/).
 
 _Sin cambios pendientes._
 
+## [2.1.7] - 2026-12-31
+
+**Revisado y validado contra Vigilante 3.4.0** (publicada el 2026-12-23; zip de wordpress.org,
+SHA-256 `09a10b50271b72bf286b7c63dbf97dad31a43203c11bfb87f5a1b01d00724d31`), sobre los cambios
+desde la 3.3.0. Solo cambia la compatibilidad declarada: sin cambios de código.
+
+### Revisado (sin cambios necesarios)
+- De las funciones de Vigilante que usa el plugin solo cambian dos (comparación del cuerpo de cada
+  función entre las dos versiones): `Vigilante_Settings::get_user_data_keys()`, que añade
+  `firewall.bot_exempt_paths`, y `Vigilante_Settings::validate_options()`, que ahora limpia esa
+  lista y lo que el propietario añade a la CSP. Probado con el validador real de la 3.4.0 (WordPress
+  simulado): el resultado es estable y una segunda sincronización sale «sin cambios».
+- `firewall.bot_exempt_paths` (rutas sin control de bots) no se copia: Vigilante la declara dato del
+  usuario y el sync conserva la del subsitio. En una red migrada es un ajuste de red.
+- Las fuentes y directivas propias de la CSP y Permissions-Policy están en `security_headers`, que el
+  sync ya conservaba entera en el destino. En una red migrada no se tocan.
+- El interruptor de compatibilidad de Complianz (`rest_api_security`) viaja como los demás en una red
+  sin migrar.
+- El cierre nativo del login de los subsitios, `get_site_keys()`, `network_config_active()` y la
+  acción `vigilante_firewall_lines_dropped` siguen igual. Los cambios del login oculto son en los
+  filtros de las direcciones de acceso, contraseña olvidada y registro, que este plugin no usa.
+
+### Cambiado
+- Cabecera `Vigilante compat: 3.4.0`: en las redes que actualicen a la 3.4.0 ya no sale el aviso
+  de «versión más nueva que la validada».
+
 ## [2.1.6] - 2026-12-21
 
 **Revisado y validado contra Vigilante 3.3.0** (publicada el 2026-12-20; zip de wordpress.org,

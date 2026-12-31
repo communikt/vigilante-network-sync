@@ -4,7 +4,7 @@ Tags: multisite, network, security, vigilante, login
 Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.1.6
+Stable tag: 2.1.7
 Network: true
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -104,6 +104,12 @@ nombra (desde Vigilante 3.0.12, con el motivo: por ejemplo, qué navegadores blo
 sitio y que este plugin no conozca se preserva por defecto.
 
 == Changelog ==
+
+= 2.1.7 - 2026-12-31 =
+* **Revisado y validado contra Vigilante 3.4.0** desde la 3.3.0: el sync sigue funcionando igual
+  y respeta los ajustes nuevos (las rutas sin control de bots y las fuentes de la Content Security
+  Policy de cada sitio no se copian ni se borran). Solo cambia la compatibilidad declarada, así que
+  en las redes que actualicen a la 3.4.0 ya no sale el aviso de «versión más nueva que la validada».
 
 = 2.1.6 - 2026-12-21 =
 * **Revisado y validado contra Vigilante 3.3.0** sobre el diff completo desde la 3.2.2: todo lo
@@ -380,6 +386,9 @@ sitio y que este plugin no conozca se preserva por defecto.
 Historial completo en `CHANGELOG.md`.
 
 == Upgrade Notice ==
+
+= 2.1.7 =
+Compatibilidad validada con Vigilante 3.4.0. Sin cambios de código.
 
 = 2.1.6 =
 Compatibilidad validada con Vigilante 3.3.0. Sin cambios de código.
